@@ -316,7 +316,11 @@ for news in reversed(new_posts):
     
     MAX_LEN = 3500
     print("Article length:", len(article_text))
-    if len(article_text) <= MAX_LEN:
+
+    if not article_text or not article_text.strip():
+        print("Article text is empty, skipping sending article.")
+    
+    elif len(article_text) <= MAX_LEN:
         article_text = html.escape(article_text)
         article_response = requests.post(
             f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
