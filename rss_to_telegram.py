@@ -377,29 +377,37 @@ for news in reversed(new_posts):
             article_response.raise_for_status()
             time.sleep(1)
             print("Chunk sent:", i // MAX_LEN + 1)
+
     
-            
-    
+    # =========================
+    # Оновлення state.json після кожної новини
+    # =========================
+    state["last_url"] = link
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+    print("Saved last_url:", state["last_url"])
+
+
 # =========================
 # Оновлення state.json
 # =========================
 
-if new_posts:
+# if new_posts:
 
-    # Запам'ятати новину
-    state["last_url"] = new_posts[0]["href"]
+#     # Запам'ятати новину
+#     state["last_url"] = new_posts[0]["href"]
 
-    with open(
-        STATE_FILE,
-        "w",
-        encoding="utf-8"
-    ) as f:
+#     with open(
+#         STATE_FILE,
+#         "w",
+#         encoding="utf-8"
+#     ) as f:
 
-        json.dump(
-            state,
-            f,
-            ensure_ascii=False,
-            indent=2
-        )
+#         json.dump(
+#             state,
+#             f,
+#             ensure_ascii=False,
+#             indent=2
+#         )
 
-    print("New last_url:", state["last_url"])
+#     print("New last_url:", state["last_url"])
